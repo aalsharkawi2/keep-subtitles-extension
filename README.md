@@ -82,3 +82,7 @@ $env:CHROME_PATH = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
    - The browser's Web Speech API, fed with tab audio (`chrome.tabCapture`). Support for audio-track input varies and some engines send audio to a server.
    - A Whisper model running locally in the extension (WebGPU/WASM). Private and still JavaScript only, but needs a model download and a reasonably fast machine.
    - The operating system's own live captions (Windows Live Captions) has no API an extension can read, so it cannot be wired into this overlay.
+
+## License
+
+[MIT](LICENSE)

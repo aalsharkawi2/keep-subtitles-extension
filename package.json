@@ -2,6 +2,7 @@
   "name": "keep-subtitles-extension",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Browser extension that shows a background tab's video subtitles on the active tab.",
   "scripts": {
     "demo": "node demo/server.js",
