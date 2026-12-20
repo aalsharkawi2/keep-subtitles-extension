@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "111",
+  "name": "Keep Subtitles",
+  "version": "0.1.0",
+  "description": "Shows the subtitles of a video playing in a background tab on the tab you are reading.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "src/background.js" },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_title": "Keep Subtitles", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }, "default_popup": "src/popup/popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["*://*.tiktok.com/*"],
+      "js": ["src/content/tiktok-hook.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*", "*://*.tiktok.com/*"],
+      "js": ["src/content/subtitle-sniffer.js"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*"],
+      "js": ["src/content/youtube-hook.js"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/videojs-hook.js"],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/shared/cues.js", "src/shared/youtube.js", "src/shared/subtitle-files.js", "src/content/video-watcher.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/overlay.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-subtitles": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "Turn background subtitles on or off"
+    }
+  }
+}

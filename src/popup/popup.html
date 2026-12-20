@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Keep Subtitles</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon-48.png" alt="" width="36" height="36">
+    <div class="brand">
+      <h1>Keep Subtitles</h1>
+      <p id="status">&nbsp;</p>
+    </div>
+    <label class="switch" title="Show subtitles on other tabs">
+      <input type="checkbox" id="enabled" aria-label="Show subtitles on other tabs">
+      <span></span>
+    </label>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="preview" id="preview" aria-hidden="true">
+        <div class="preview-box" id="previewBox">Subtitles look like this</div>
+      </div>
+      <label class="field">
+        <span>Text size</span>
+        <input type="range" id="fontSize" min="14" max="40">
+        <output id="fontSizeValue"></output>
+      </label>
+      <div class="field">
+        <span>Position</span>
+        <div class="segmented" role="radiogroup" aria-label="Position">
+          <label><input type="radio" name="position" value="top"><span>Top</span></label>
+          <label><input type="radio" name="position" value="bottom"><span>Bottom</span></label>
+        </div>
+      </div>
+    </section>
+
+    <h2>Videos with subtitles</h2>
+    <div id="sources"></div>
+  </main>
+
+  <footer>
+    <span id="shortcut"></span>
+    <button type="button" id="changeShortcut">Change</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
